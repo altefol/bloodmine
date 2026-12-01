@@ -60,10 +60,6 @@ function toggleRule(element){
 renderProducts();
 document.getElementById('dialog').addEventListener('click', function (event) { if (event.target === this) closeDialog(); });
 
-/* =========================================================
-   Практическая 17: JS-исправления
-   Вставлять в конец app.js
-   ========================================================= */
 
 (function () {
     var dialog = document.getElementById("dialog");
@@ -95,7 +91,6 @@ document.getElementById('dialog').addEventListener('click', function (event) { i
         lastFocused = null;
     }
 
-    // Делаем функции глобальными, если их ещё нет
     if (typeof window.closeDialog !== "function") {
         window.closeDialog = closeDialog;
     }
@@ -123,9 +118,7 @@ document.getElementById('dialog').addEventListener('click', function (event) { i
         return typeof window[name] === "function";
     }
 
-    // Делегирование кликов
     document.addEventListener("click", function (e) {
-        // Вкладки магазина
         var tab = e.target.closest("[data-category]");
         if (tab) {
             var list = tab.closest("[role='tablist']") || document;
@@ -139,7 +132,6 @@ document.getElementById('dialog').addEventListener('click', function (event) { i
             return;
         }
 
-        // Срок действия
         var term = e.target.closest("[data-term]");
         if (term) {
             var group = term.closest(".terms") || document;
@@ -151,7 +143,6 @@ document.getElementById('dialog').addEventListener('click', function (event) { i
             return;
         }
 
-        // Выбрать товар
         if (e.target.closest("[data-select-product]")) {
             if (hasFn("selectProduct")) {
                 selectProduct();
@@ -161,7 +152,6 @@ document.getElementById('dialog').addEventListener('click', function (event) { i
             return;
         }
 
-        // Награды
         var reward = e.target.closest("[data-reward]");
         if (reward) {
             var name = reward.dataset.reward;
@@ -173,22 +163,18 @@ document.getElementById('dialog').addEventListener('click', function (event) { i
             return;
         }
 
-        // Аккордеоны
         var toggle = e.target.closest("[data-toggle-rule]");
         if (toggle) {
             toggleRule(toggle);
             return;
         }
 
-        // Закрытие модалки
         if (e.target.closest("[data-close-dialog]")) {
             closeDialog();
         }
     });
 
-    // Клавиатура
     document.addEventListener("keydown", function (e) {
-        // Enter / Space для role=button и role=tab
         if (e.key === "Enter" || e.key === " ") {
             var el = e.target.closest("[role='button'], [role='tab']");
             if (el) {
@@ -197,12 +183,10 @@ document.getElementById('dialog').addEventListener('click', function (event) { i
             }
         }
 
-        // Escape закрывает модалку
         if (e.key === "Escape" && dialogIsOpen()) {
             closeDialog();
         }
 
-        // Focus trap
         if (e.key === "Tab" && dialogIsOpen()) {
             var items = Array.from(
                 dialog.querySelectorAll("button, [href], [tabindex]:not([tabindex='-1'])")
