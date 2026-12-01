@@ -811,13 +811,7 @@ h4 {
     max-height: 300px;
     object-fit: contain;
 }
-/* =========================================================
-   Практическая 17 — адаптив (финал)
-   Десктоп (>1100px) визуально НЕ меняется: clamp() на широких
-   экранах отдаёт те же px, что в исходнике.
-   ========================================================= */
 
-/* ---------- утилиты ---------- */
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -879,7 +873,6 @@ h4 {
         line-height: 1.8;
     }
 
-/* article.html: одна новость по якорю */
 .news-article {
     display: none;
 }
@@ -893,9 +886,34 @@ h4 {
             display: none;
         }
 
-/* ---------- плавная типографика (работает на всех ширинах) ---------- */
-/* На ПК значения совпадают с исходником (верхняя граница clamp),
-   на мобильных уменьшаются плавно. */
+.menu-toggle {
+    display: none;
+}
+
+.burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+    .burger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: #fff5e8;
+        border-radius: 2px;
+        transition: transform .25s ease, opacity .2s ease;
+    }
+
 .hero h2 {
     font-size: clamp(26px, 6.5vw, 40px);
 }
@@ -916,7 +934,6 @@ h4 {
     font-size: clamp(18px, 4.5vw, 22px);
 }
 
-/* ---------- планшет / небольшой десктоп ---------- */
 @media (max-width: 1100px) {
     body {
         min-width: auto;
@@ -927,7 +944,6 @@ h4 {
         max-width: 1040px;
     }
 
-    /* картинки вписываются и хранят натуральные пропорции */
     img {
         max-width: 100%;
         height: auto;
@@ -942,7 +958,7 @@ h4 {
     }
 
     .inner-page {
-        padding: 15px 25px 55px;
+        padding: 15px 0 55px;
         min-height: auto;
     }
 
@@ -952,7 +968,6 @@ h4 {
         width: 100%;
     }
 
-    .article-page,
     .article-cover,
     .article-body,
     .article-body img {
@@ -969,27 +984,100 @@ h4 {
     }
 }
 
-/* ---------- мобильные ---------- */
 @media (max-width: 900px) {
-    /* шапка */
     .header {
+        position: relative;
         height: auto;
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
         gap: 12px;
         padding: 14px 0;
-    }
-
-    .nav {
-        flex-wrap: wrap;
-        gap: 4px;
     }
 
     .header-note {
         display: none;
     }
 
-    /* hero: текст сверху, сцена снизу */
+    .menu-toggle {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .burger {
+        display: flex;
+    }
+
+    .menu-toggle:focus-visible ~ .burger {
+        outline: 2px solid #ff8b0b;
+        outline-offset: 2px;
+    }
+
+    .nav {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        width: auto;
+        margin-top: 10px;
+        padding: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        background: #241207;
+        border: 1px solid #ff8b0b33;
+        border-radius: 14px;
+        box-shadow: 0 18px 36px #00000055;
+        z-index: 20;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity .2s ease, transform .2s ease, visibility .2s;
+    }
+
+    .menu-toggle:checked ~ .nav {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav a {
+        display: block;
+        text-align: left;
+        padding: 14px 16px;
+        font-size: 15px;
+        border-radius: 9px;
+    }
+
+        .nav a:hover,
+        .nav a:focus-visible {
+            background: #ffffff14;
+        }
+
+    .nav-light {
+        text-align: center;
+        margin-top: 4px;
+    }
+
+    .menu-toggle:checked ~ .burger span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle:checked ~ .burger span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle:checked ~ .burger span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
     .hero {
         height: auto;
         flex-direction: column;
@@ -1008,44 +1096,61 @@ h4 {
     .hero-button {
         width: 100%;
         max-width: 345px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
     }
 
         .hero-button span {
-            margin-left: 20px;
+            margin-left: 0;
         }
 
-    /* сцена hero: контейнер с фиксированной пропорцией,
-       обе картинки вписаны внутрь — ничего не вылезает за экран */
     .hero-players {
         position: relative;
-        left: auto; /* сброс десктопного left: 448px */
-        top: auto; /* сброс десктопного top: 8px */
+        left: auto;
+        top: auto;
         width: 100%;
-        height: auto; /* сброс десктопного height: 410px */
-        aspect-ratio: 3 / 2; /* пропорция как на ПК (610 / 410 ≈ 1.49) */
-        margin-top: 24px;
+        height: auto;
+        aspect-ratio: 610 / 410;
+        margin-top: 22px;
+        border-radius: 16px;
+        overflow: hidden;
+        background: radial-gradient(120% 90% at 50% 35%, #4a2410 0%, #2a160a 60%, #1e1006 100%);
+        box-shadow: 0 15px 30px #00000035;
     }
 
-        .hero-players img {
+        .hero-players .hero-back {
             position: absolute;
-            inset: 0; /* заполняем контейнер, сбрасываем left/top десктопа */
-            width: 100%;
+            left: 0;
+            top: 0%;
+            width: 70%;
             height: 100%;
+            object-fit: cover;
+            object-position: center bottom;
+            z-index: 1;
         }
 
-    .hero-back {
-        object-fit: cover; /* фон заполняет сцену, края симметрично обрезаются */
-        border-radius: 16px;
+        .hero-players .hero-front {
+            position: absolute;
+            left: 20%;
+            top: 0;
+            width: 100%;
+            height: 130%;
+            object-fit: contain;
+            object-position: center bottom;
+            z-index: 2;
+        }
+
+    .inner-page {
+        padding-top: 24px;
+        padding-bottom: 45px;
     }
 
-    .hero-front {
-        object-fit: contain; /* персонаж вписывается без искажения */
-        object-position: center bottom; /* стоит «на земле», по центру */
-        z-index: 2;
-        padding: 0 10px 4px; /* лёгкий воздух по бокам и снизу */
+    .article-page {
+        padding: 24px 0 45px;
     }
 
-    /* магазин в одну колонку */
     .store {
         padding: 14px;
         border-radius: 16px;
@@ -1103,7 +1208,6 @@ h4 {
         padding: 9px 12px;
     }
 
-    /* новости */
     .news-section {
         padding-top: 40px;
     }
@@ -1123,7 +1227,6 @@ h4 {
         margin-top: 40px;
     }
 
-    /* футер */
     .footer {
         flex-direction: column;
         gap: 18px;
@@ -1137,7 +1240,6 @@ h4 {
         gap: 12px 18px;
     }
 
-    /* награды */
     .rewards-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 14px;
@@ -1157,8 +1259,6 @@ h4 {
         .reward-banner img {
             width: 120px;
         }
-
-    /* руководство */
     .guide-layout {
         flex-direction: column;
         gap: 24px;
@@ -1175,7 +1275,6 @@ h4 {
         padding: 20px;
     }
 
-    /* широкий баннер новостей */
     .news-wide {
         flex-direction: column;
         gap: 16px;
@@ -1190,7 +1289,6 @@ h4 {
             max-height: none;
         }
 
-    /* статья */
     .breadcrumbs {
         margin-bottom: 20px;
     }
@@ -1204,7 +1302,6 @@ h4 {
         gap: 12px;
     }
 
-    /* модалка и тост */
     .modal {
         padding: 28px;
     }
@@ -1215,14 +1312,11 @@ h4 {
         bottom: calc(16px + env(safe-area-inset-bottom));
         text-align: center;
     }
-
-    /* удобные зоны тапа */
     .orange {
         padding: 14px 22px;
     }
 }
 
-/* ---------- совсем узкие ---------- */
 @media (max-width: 600px) {
     .logo span {
         display: none;
@@ -1234,7 +1328,8 @@ h4 {
     }
 
     .nav a {
-        padding: 9px 12px;
+        font-size: 16px;
+        padding: 15px 16px;
     }
 
     .rewards-grid {
@@ -1243,10 +1338,6 @@ h4 {
 
     .reward-card img {
         width: 140px;
-    }
-
-    .hero-front {
-        height: clamp(190px, 62vw, 260px);
     }
 
     .modal {
