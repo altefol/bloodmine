@@ -31,3 +31,6 @@
 /.vs/bloodmine/FileContentIndex/6d750b13-3408-4e3d-a280-fb1560b2521b.vsidx
 /.vs/bloodmine/FileContentIndex/71e8e0d2-1b2f-4df5-8bd7-768bded1b85c.vsidx
 *.vsidx
+/.vs/bloodmine/config/applicationhost.config
+/.vs/ProjectSettings.json
+/.vs/slnx.sqlite-journal
