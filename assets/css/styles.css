@@ -380,10 +380,11 @@ h4 {
     overflow: hidden;
 }
 
-.news-card img {
-    width: 100%;
-    display: block;
-}
+    .news-card img {
+        
+        width: 100%;
+        display: block;
+    }
 
 .news-copy {
     padding: 20px;
@@ -554,6 +555,9 @@ h4 {
     object-fit: contain;
     margin: auto;
 }
+img {
+    height: auto;
+}
 
 .reward-card h4 {
     margin: 3px 0 10px;
@@ -573,7 +577,7 @@ h4 {
 .reward-banner {
     display: flex;
     gap: 35px;
-    padding: 20px 65px;
+    padding: 0px 65px;
     margin-top: 45px;
     background: #2b170b;
     border-radius: 15px;
@@ -802,16 +806,29 @@ h4 {
     width: auto;
 }
 
-.hero-back {
+.hero-front, .store-preview img, .reward-banner img, .guide-player {
+    aspect-ratio: 1446 / 2240;
+    object-fit: contain;
+    left: 285px;
+    top: 0;
+    height: 400px;
+}
+
+.hero-back, .news-wide img {
+    aspect-ratio: 2448 / 2404;
+    object-fit: contain;
     left: -5px;
     top: 55px;
     height: 340px;
 }
 
-.hero-front {
-    left: 285px;
-    top: 0;
-    height: 400px;
+.news-card img, .article-cover, .article-body img { 
+    aspect-ratio: 1000 / 620; 
+    object-fit: contain; 
+}
+.reward-card img { 
+    aspect-ratio: 1 / 1; 
+    object-fit: contain; 
 }
 
 .news-wide>img {
@@ -931,6 +948,14 @@ h4 {
     font-size: clamp(18px, 4.5vw, 22px);
 }
 
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible {
+    outline: 2px solid #ff8b0b;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
 
 
 @media (max-width: 1100px) {
@@ -1233,6 +1258,13 @@ h4 {
         text-align: center;
         padding: 40px 0 30px;
     }
+        .fineprint, .footer p {
+            font-size: 11px;
+        }
+
+    .terms, .term-label, .eyebrow, .product-price, .article-meta {
+        font-size: 12px;
+    }
 
     .footer-links {
         justify-content: center;
@@ -1343,4 +1375,15 @@ h4 {
     .modal {
         padding: 22px;
     }
+    .hero-players {
+        aspect-ratio: 4 / 3;
+    }
+
+        .hero-players .hero-front {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-position: center bottom;
+        }
 }
