@@ -550,6 +550,8 @@ h4 {
 .reward-card img {
     display: block;
     width: 160px;
+    height: auto;
+    object-fit: contain;
     margin: auto;
 }
 
@@ -929,6 +931,8 @@ h4 {
     font-size: clamp(18px, 4.5vw, 22px);
 }
 
+
+
 @media (max-width: 1100px) {
     body {
         min-width: auto;
@@ -942,6 +946,7 @@ h4 {
     img {
         max-width: 100%;
         height: auto;
+        object-fit: contain;
     }
 
     .store {
